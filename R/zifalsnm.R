@@ -129,7 +129,7 @@ ZIFA_LSNM <- function(X, number_of_factors = 2, epsilon = 5e-5, NU1Prior = 1,
       L_ij(new.R=r, new.LAMBDA=lambda, new.XI=xi,
            new.OMEGA=omega, new.ALPHA=alpha, NROW=n, PCOL=p)
 
-    upsilon <- log(M/(rowSums((1-updated_pi_ij)*exp(TomAndJerry))))
+    upsilon <- log(M/(1+rowSums((1-updated_pi_ij)*exp(TomAndJerry))))
     for (i in 1:n){
       for (j in 1:p){
         pi_matrix[i,j] <- exp(digamma(tau_1[j])) / (exp(digamma(tau_1[j])) +
